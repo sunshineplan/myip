@@ -37,13 +37,13 @@
     <tr>
       <td>IP:</td>
       <td class="info">
-        <div class:loading>{loading ? "" : info.ip || "N/A"}</div>
+        <div class={{ loading }}>{loading ? "" : info.ip || "N/A"}</div>
       </td>
     </tr>
     <tr>
       <td>Country:</td>
       <td class="info">
-        <div class:loading>
+        <div class={{ loading }}>
           {loading ? "" : info.location?.country || "N/A"}
         </div>
         {#if !loading && info.location?.country_code}
@@ -61,7 +61,7 @@
     <tr>
       <td>State:</td>
       <td class="info">
-        <div class:loading>
+        <div class={{ loading }}>
           {loading ? "" : info.location?.state || "N/A"}
         </div>
       </td>
@@ -69,13 +69,13 @@
     <tr>
       <td>City:</td>
       <td class="info">
-        <div class:loading>{loading ? "" : info.location?.city || "N/A"}</div>
+        <div class={{ loading }}>{loading ? "" : info.location?.city || "N/A"}</div>
       </td>
     </tr>
     <tr>
       <td>ISP:</td>
       <td class="info">
-        <div class:loading>
+        <div class={{ loading }}>
           {loading ? "" : info.isp?.isp || "N/A"}
         </div>
       </td>
@@ -83,7 +83,7 @@
     <tr>
       <td>Timezone:</td>
       <td class="info">
-        <div class:loading>
+        <div class={{ loading }}>
           {loading ? "" : info.location?.timezone || "N/A"}
         </div>
       </td>
@@ -91,19 +91,19 @@
     <tr>
       <td>Localtime:</td>
       <td class="info">
-        <div class:loading>{loading ? "" : localtime}</div>
+        <div class={{ loading }}>{loading ? "" : localtime}</div>
       </td>
     </tr>
     <tr>
       <td>UserAgent:</td>
       <td class="info">
-        <div class:loading>{loading ? "" : useragent}</div>
+        <div class={{ loading }}>{loading ? "" : useragent}</div>
       </td>
     </tr>
     <tr>
       <td>Weather:</td>
-      <td class:info={!weather}>
-        <div class:loading>
+      <td class={{ info: !weather }}>
+        <div class={{ loading }}>
           {#if loading}{:else if weather}
             <div style="display:flex">
               <img alt={weather.condition.text} src={weather.condition.icon} />
